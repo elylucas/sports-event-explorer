@@ -1,0 +1,56 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: inherit;
+  user-select: none;
+  cursor: pointer;
+}
+
+.toggle-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.125rem;
+  cursor: pointer;
+  background-color: #9ca3af; /* grey — off */
+  transition: background-color 0.2s ease;
+
+  &[aria-checked='true'] {
+    background-color: #e02020; /* brand red — on */
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e02020;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.toggle-thumb {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transform: translateX(0);
+  transition: transform 0.2s ease;
+
+  [aria-checked='true'] & {
+    transform: translateX(1.25rem);
+  }
+}
