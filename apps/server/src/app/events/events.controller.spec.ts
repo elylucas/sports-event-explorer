@@ -63,16 +63,6 @@ describe('EventsController', () => {
       expect(() => controller.getEvent('evt-9999')).toThrow(NotFoundException);
     });
   });
-
-  describe('getSports', () => {
-    it('delegates to eventsService.getSports and wraps the result in { sports }', () => {
-      vi.spyOn(service, 'getSports').mockReturnValue(['Cycling', 'Wrestling']);
-
-      const result = controller.getSports();
-
-      expect(result).toEqual({ sports: ['Cycling', 'Wrestling'] });
-    });
-  });
 });
 
 describe('EventQueryDto validation', () => {

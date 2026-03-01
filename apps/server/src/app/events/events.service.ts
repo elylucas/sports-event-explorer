@@ -69,7 +69,7 @@ export class EventsService implements OnModuleInit {
   }
 
   getSports(): string[] {
-    return [];
+    return [...new Set(this.events.map((e) => e.sport))].sort();
   }
 
   private merge(event: Event): MergedEvent {

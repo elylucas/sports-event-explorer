@@ -250,3 +250,29 @@ describe('EventsService — findOne (story 2.4)', () => {
     expect(result).toBeUndefined();
   });
 });
+
+describe('EventsService — getSports (story 2.5)', () => {
+  let service: EventsService;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [EventsService],
+    }).compile();
+
+    service = module.get(EventsService);
+    // allEvents: Wrestling (×2), Cycling, MMA
+    seedService(service, allEvents, []);
+  });
+
+  it('returns a sorted, deduplicated list of sport names', () => {
+    const result = service.getSports();
+
+    expect(result).toEqual(['Cycling', 'MMA', 'Wrestling']);
+  });
+
+  it('contains no duplicates when multiple events share a sport', () => {
+    const result = service.getSports();
+
+    expect(result.length).toBe(new Set(result).size);
+  });
+});
