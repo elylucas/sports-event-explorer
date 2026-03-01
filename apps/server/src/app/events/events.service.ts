@@ -20,8 +20,12 @@ export class EventsService implements OnModuleInit {
   private liveStatsMap = new Map<string, LiveStat>();
 
   onModuleInit() {
-    const eventsPath = path.join(__dirname, 'assets', 'events.json');
-    const statsPath = path.join(__dirname, 'assets', 'live-stats.json');
+    // ASSETS_DIR allows E2E/integration tests to point at the source assets
+    // without needing a compiled build. In production the webpack output ensures
+    // assets are co-located with the bundle so the __dirname fallback is correct.
+    const assetsDir = process.env['ASSETS_DIR'] ?? path.join(__dirname, 'assets');
+    const eventsPath = path.join(assetsDir, 'events.json');
+    const statsPath = path.join(assetsDir, 'live-stats.json');
 
     this.events = JSON.parse(fs.readFileSync(eventsPath, 'utf-8'));
 

@@ -17,7 +17,7 @@
     "paths": {
       "@sports-event-explorer/shared-models": [
         "libs/shared-models/src/index.ts"
-      ]
+      ],
     }
   },
   "exclude": ["node_modules", "tmp"]
