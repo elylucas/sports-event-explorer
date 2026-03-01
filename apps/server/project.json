@@ -62,8 +62,10 @@
       }
     },
     "test": {
+      "executor": "nx:run-commands",
       "options": {
-        "passWithNoTests": true
+        "command": "vitest run --watch",
+        "cwd": "apps/server"
       }
     }
   }

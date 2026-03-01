@@ -1,5 +1,6 @@
 import { Test } from '@nestjs/testing';
 import { AppService } from './app.service';
+import { describe, beforeAll, it, expect } from 'vitest';
 
 describe('AppService', () => {
   let service: AppService;
