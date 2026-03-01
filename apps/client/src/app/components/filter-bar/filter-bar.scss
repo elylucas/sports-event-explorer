@@ -1,0 +1,28 @@
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  app-toggle {
+    flex-shrink: 0;
+  }
+}
+
+.filter-bar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  flex-wrap: wrap;
+
+  app-sport-dropdown {
+    width: 200px;
+    flex-shrink: 0;
+  }
+
+  app-search-input {
+    flex: 1;
+    min-width: 160px;
+  }
+}

@@ -1,0 +1,11 @@
+<div class="filter-bar" [formGroup]="filterForm">
+  <app-toggle formControlName="liveOnly" />
+
+  <div class="filter-bar__right">
+    <app-sport-dropdown
+      formControlName="sport"
+      [options]="sports()"
+    />
+    <app-search-input formControlName="title" />
+  </div>
+</div>

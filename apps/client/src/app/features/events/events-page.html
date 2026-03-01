@@ -5,15 +5,11 @@
     <div class="error-banner" role="alert">{{ store.error() }}</div>
   }
 
-  <!-- Filter area — will be replaced by <app-filter-bar> in story 3.8b -->
-  <div class="filter-bar" [formGroup]="filterForm">
-    <app-toggle formControlName="liveOnly" />
-    <app-search-input formControlName="title" />
-    <app-sport-dropdown
-      formControlName="sport"
-      [options]="store.sports()"
-    />
-  </div>
+  <app-filter-bar
+    class="filter-section"
+    [sports]="store.sports()"
+    (filtersChanged)="onFiltersChanged($event)"
+  />
 
   <!-- Event list — will be replaced by <app-event-list> in story 3.8b -->
   @if (store.loading()) {

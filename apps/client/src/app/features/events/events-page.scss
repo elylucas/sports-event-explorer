@@ -23,32 +23,15 @@
   font-size: 0.875rem;
 }
 
-/* ── Filter bar (temporary inline layout; replaced by FilterBarComponent in 3.8b) ── */
+/* ── Filter bar ── */
 
-.filter-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+.filter-section {
+  display: block;
   margin-bottom: 1.5rem;
   padding: 0.75rem 1rem;
   background: #f9fafb;
   border: 1px solid #e5e7eb;
   border-radius: 0.5rem;
-
-  app-toggle {
-    flex-shrink: 0;
-  }
-
-  app-search-input {
-    flex: 1;
-    min-width: 160px;
-  }
-
-  app-sport-dropdown {
-    width: 200px;
-    flex-shrink: 0;
-  }
 }
 
 /* ── Loading / Empty ── */
