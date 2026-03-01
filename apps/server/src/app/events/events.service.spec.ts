@@ -212,3 +212,41 @@ describe('EventsService — findAll (story 2.3)', () => {
     expect(result.meta.totalPages).toBe(1);
   });
 });
+
+describe('EventsService — findOne (story 2.4)', () => {
+  let service: EventsService;
+
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [EventsService],
+    }).compile();
+
+    service = module.get(EventsService);
+    seedService(service, allEvents, [liveStat]);
+  });
+
+  it('returns the merged event when the id exists', () => {
+    const result = service.findOne('evt-live');
+
+    expect(result).toBeDefined();
+    expect(result?.id).toBe('evt-live');
+    expect(result?.title).toBe('Live Match');
+  });
+
+  it('attaches liveStats for a live event when found', () => {
+    const result = service.findOne('evt-live');
+
+    expect(result?.liveStats).toEqual({
+      viewerCount: 12000,
+      peakViewerCount: 15000,
+      streamHealth: 'excellent',
+      lastUpdated: '2026-03-01T10:05:00.000Z',
+    });
+  });
+
+  it('returns undefined when the id does not exist', () => {
+    const result = service.findOne('does-not-exist');
+
+    expect(result).toBeUndefined();
+  });
+});

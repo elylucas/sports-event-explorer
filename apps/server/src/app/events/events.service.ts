@@ -64,8 +64,8 @@ export class EventsService implements OnModuleInit {
     return { data, meta: { total, page, pageSize, totalPages } };
   }
 
-  findOne(_id: string): MergedEvent | undefined {
-    return undefined;
+  findOne(id: string): MergedEvent | undefined {
+    return this.getAllMerged().find((e) => e.id === id);
   }
 
   getSports(): string[] {
