@@ -1,0 +1,72 @@
+<main class="events-page">
+  <h1 class="page-title">Event Explorer</h1>
+
+  @if (store.error()) {
+    <div class="error-banner" role="alert">{{ store.error() }}</div>
+  }
+
+  <!-- Filter area — will be replaced by <app-filter-bar> in story 3.8b -->
+  <div class="filter-bar" [formGroup]="filterForm">
+    <app-toggle formControlName="liveOnly" />
+    <app-search-input formControlName="title" />
+    <app-sport-dropdown
+      formControlName="sport"
+      [options]="store.sports()"
+    />
+  </div>
+
+  <!-- Event list — will be replaced by <app-event-list> in story 3.8b -->
+  @if (store.loading()) {
+    <div class="loading-state" aria-live="polite">Loading events…</div>
+  } @else if (store.events().length === 0) {
+    <div class="empty-state">No events found.</div>
+  } @else {
+    <ul class="events-list" aria-label="Events">
+      @for (event of store.events(); track event.id) {
+        <li class="event-card">
+          <div class="event-header">
+            <h2 class="event-title">{{ event.title }}</h2>
+            <span class="status-badge status-{{ event.status }}">
+              {{ event.status }}
+            </span>
+          </div>
+          <p class="event-meta">{{ event.sport }} · {{ event.league }}</p>
+          <p class="event-time">{{ event.startTime | date: 'medium' }}</p>
+          @if (event.liveStats) {
+            <div class="live-stats">
+              <span>{{ event.liveStats.viewerCount }} viewers</span>
+              <span class="stream-health">{{ event.liveStats.streamHealth }}</span>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  }
+
+  <!-- Pagination — will be replaced by <app-paginator> in story 3.8b -->
+  @if (store.meta().totalPages > 1) {
+    <nav class="pagination" aria-label="Pagination">
+      <button
+        type="button"
+        class="page-btn"
+        aria-label="Previous page"
+        [disabled]="store.meta().page === 1 || null"
+        (click)="onPageChanged(store.meta().page - 1)"
+      >
+        Previous
+      </button>
+      <span class="page-info">
+        Page {{ store.meta().page }} of {{ store.meta().totalPages }}
+      </span>
+      <button
+        type="button"
+        class="page-btn"
+        aria-label="Next page"
+        [disabled]="store.meta().page === store.meta().totalPages || null"
+        (click)="onPageChanged(store.meta().page + 1)"
+      >
+        Next
+      </button>
+    </nav>
+  }
+</main>
