@@ -1,7 +1,10 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { MergedEvent, PaginatedEventsResponse } from '@sports-event-explorer/shared-models';
+import { plainToInstance } from 'class-transformer';
+import { validate } from 'class-validator';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { EventQueryDto } from './dto/event-query.dto';
 import { EventsController } from './events.controller';
 import { EventsService } from './events.service';
 
@@ -69,5 +72,36 @@ describe('EventsController', () => {
 
       expect(result).toEqual({ sports: ['Cycling', 'Wrestling'] });
     });
+  });
+});
+
+describe('EventQueryDto validation', () => {
+  it('accepts valid status values', async () => {
+    for (const status of ['upcoming', 'live', 'completed'] as const) {
+      const dto = plainToInstance(EventQueryDto, { status });
+      const errors = await validate(dto);
+      expect(errors).toHaveLength(0);
+    }
+  });
+
+  it('rejects an invalid status with a validation error (422)', async () => {
+    const dto = plainToInstance(EventQueryDto, { status: 'invalid' });
+    const errors = await validate(dto);
+
+    expect(errors).toHaveLength(1);
+    expect(errors[0].property).toBe('status');
+    expect(errors[0].constraints?.['isIn']).toContain('upcoming, live, completed');
+  });
+
+  it('accepts a query with no fields (all optional)', async () => {
+    const dto = plainToInstance(EventQueryDto, {});
+    const errors = await validate(dto);
+    expect(errors).toHaveLength(0);
+  });
+
+  it('coerces page and pageSize strings to numbers', () => {
+    const dto = plainToInstance(EventQueryDto, { page: '2', pageSize: '10' });
+    expect(dto.page).toBe(2);
+    expect(dto.pageSize).toBe(10);
   });
 });

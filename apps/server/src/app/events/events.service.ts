@@ -33,8 +33,35 @@ export class EventsService implements OnModuleInit {
     return this.events.map((e) => this.merge(e));
   }
 
-  findAll(_query: EventQuery): PaginatedEventsResponse {
-    return { data: [], meta: { total: 0, page: 1, pageSize: 20, totalPages: 0 } };
+  findAll(query: EventQuery): PaginatedEventsResponse {
+    const page = Math.max(1, Number(query.page) || 1);
+    const pageSize = Math.max(1, Number(query.pageSize) || 20);
+
+    let filtered = this.getAllMerged();
+
+    if (query.status) {
+      filtered = filtered.filter(
+        (e) => e.status.toLowerCase() === query.status!.toLowerCase()
+      );
+    }
+
+    if (query.sport) {
+      filtered = filtered.filter(
+        (e) => e.sport.toLowerCase() === query.sport!.toLowerCase()
+      );
+    }
+
+    if (query.title) {
+      filtered = filtered.filter((e) =>
+        e.title.toLowerCase().includes(query.title!.toLowerCase())
+      );
+    }
+
+    const total = filtered.length;
+    const totalPages = Math.ceil(total / pageSize);
+    const data = filtered.slice((page - 1) * pageSize, page * pageSize);
+
+    return { data, meta: { total, page, pageSize, totalPages } };
   }
 
   findOne(_id: string): MergedEvent | undefined {
