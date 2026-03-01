@@ -19,6 +19,7 @@
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
     "@nestjs/platform-express": "^11.0.0",
+    "@ngrx/signals": "^21.0.1",
     "@types/supertest": "^7.2.0",
     "axios": "^1.6.0",
     "class-transformer": "^0.5.1",
