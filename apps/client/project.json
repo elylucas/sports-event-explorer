@@ -67,7 +67,9 @@
     },
     "test": {
       "executor": "@angular/build:unit-test",
-      "options": {}
+      "options": {
+        "watch": true
+      }
     },
     "serve-static": {
       "continuous": true,
