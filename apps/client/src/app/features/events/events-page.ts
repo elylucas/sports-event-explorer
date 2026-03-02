@@ -4,17 +4,18 @@ import {
   inject,
   OnInit,
 } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { EventQuery } from '@sports-event-explorer/shared-models';
 import { EventsStore } from '../../store/events.store';
 import { FilterBarComponent } from '../../components/filter-bar/filter-bar';
+import { EventListComponent } from '../../components/event-list/event-list';
+import { PaginatorComponent } from '../../components/paginator/paginator';
 
 @Component({
   selector: 'app-events-page',
   templateUrl: './events-page.html',
   styleUrl: './events-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FilterBarComponent, DatePipe],
+  imports: [FilterBarComponent, EventListComponent, PaginatorComponent],
 })
 export class EventsPageComponent implements OnInit {
   readonly store = inject(EventsStore);
