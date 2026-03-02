@@ -12,6 +12,8 @@ import {
 } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 
+let nextDropdownId = 0;
+
 @Component({
   selector: 'app-sport-dropdown',
   templateUrl: './sport-dropdown.html',
@@ -29,6 +31,8 @@ export class SportDropdownComponent implements ControlValueAccessor {
   readonly options = input<string[]>([]);
   readonly placeholder = input<string>('Select an option');
 
+  readonly listboxId = `sport-listbox-${nextDropdownId++}`;
+
   readonly isOpen = signal(false);
   readonly selectedValue = signal<string | null>(null);
   readonly searchText = signal('');
@@ -40,6 +44,13 @@ export class SportDropdownComponent implements ControlValueAccessor {
     return search
       ? this.options().filter((o) => o.toLowerCase().includes(search))
       : this.options();
+  });
+
+  readonly activeOptionId = computed(() => {
+    const index = this.activeIndex();
+    return index >= 0 && index < this.filteredOptions().length
+      ? this.getOptionId(index)
+      : null;
   });
 
   @ViewChild('searchInput')
@@ -130,6 +141,10 @@ export class SportDropdownComponent implements ControlValueAccessor {
         this.close();
         break;
     }
+  }
+
+  getOptionId(index: number): string {
+    return `${this.listboxId}-option-${index}`;
   }
 
   writeValue(value: string | null): void {

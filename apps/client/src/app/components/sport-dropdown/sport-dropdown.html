@@ -6,7 +6,8 @@
     role="combobox"
     [attr.aria-expanded]="isOpen()"
     aria-haspopup="listbox"
-    aria-controls="sport-listbox"
+    [aria-label]="selectedValue() ? selectedValue() + ' selected' : placeholder()"
+    [attr.aria-controls]="listboxId"
     [disabled]="disabled() || null"
     (click)="toggle()"
     (keydown)="onTriggerKeydown($event)"
@@ -28,13 +29,15 @@
         class="search-input"
         type="text"
         aria-label="Search sports"
+        [attr.aria-controls]="listboxId"
+        [attr.aria-activedescendant]="activeOptionId()"
         [value]="searchText()"
         (input)="onSearchInput($event)"
         (keydown)="onSearchKeydown($event)"
         autocomplete="off"
       />
       <ul
-        id="sport-listbox"
+        [id]="listboxId"
         class="options-list"
         role="listbox"
         aria-label="Sports"
@@ -45,9 +48,12 @@
             [class.is-selected]="option === selectedValue()"
             [class.is-active]="i === activeIndex()"
             role="option"
-            [id]="'sport-option-' + i"
+            [id]="getOptionId(i)"
+            tabindex="-1"
             [attr.aria-selected]="option === selectedValue()"
             (click)="selectOption(option)"
+            (keydown.enter)="selectOption(option)"
+            (keydown.space)="selectOption(option)"
           >
             <span class="option-label">{{ option }}</span>
             @if (option === selectedValue()) {
@@ -56,7 +62,7 @@
           </li>
         }
         @if (filteredOptions().length === 0) {
-          <li class="no-options" role="option" aria-disabled="true">No results</li>
+          <li class="no-options" role="option" aria-disabled="true" aria-selected="false">No results</li>
         }
       </ul>
     </div>

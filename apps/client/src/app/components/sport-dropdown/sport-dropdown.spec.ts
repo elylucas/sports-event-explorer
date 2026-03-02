@@ -286,7 +286,7 @@ describe('SportDropdownComponent', () => {
     });
 
     it('trigger has aria-controls pointing to the listbox', () => {
-      expect(getTrigger().getAttribute('aria-controls')).toBe('sport-listbox');
+      expect(getTrigger().getAttribute('aria-controls')).toBe(component.listboxId);
     });
 
     it('listbox has role="listbox"', () => {
@@ -304,6 +304,25 @@ describe('SportDropdownComponent', () => {
     it('search input has aria-label="Search sports"', () => {
       openDropdown();
       expect(getSearchInput()!.getAttribute('aria-label')).toBe('Search sports');
+    });
+
+    it('search input has aria-controls pointing to the listbox', () => {
+      openDropdown();
+      expect(getSearchInput()!.getAttribute('aria-controls')).toBe(component.listboxId);
+    });
+
+    it('search input sets aria-activedescendant to active option id', () => {
+      openDropdown();
+      const searchInput = getSearchInput()!;
+
+      expect(searchInput.getAttribute('aria-activedescendant')).toBeNull();
+
+      searchInput.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true })
+      );
+      fixture.detectChanges();
+
+      expect(searchInput.getAttribute('aria-activedescendant')).toBe(component.getOptionId(0));
     });
   });
 });
