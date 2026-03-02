@@ -1,0 +1,21 @@
+@if (loading()) {
+  <div class="loading-state" aria-live="polite" aria-label="Loading events">
+    @for (skeleton of [1, 2, 3]; track skeleton) {
+      <div class="skeleton-card">
+        <div class="skeleton-line skeleton-line--title"></div>
+        <div class="skeleton-line skeleton-line--meta"></div>
+        <div class="skeleton-line skeleton-line--time"></div>
+      </div>
+    }
+  </div>
+} @else if (events().length === 0) {
+  <p class="empty-state">No events match your filters.</p>
+} @else {
+  <ul class="event-list" aria-label="Events">
+    @for (event of events(); track event.id) {
+      <li>
+        <app-event-card [event]="event" />
+      </li>
+    }
+  </ul>
+}

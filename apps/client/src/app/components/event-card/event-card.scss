@@ -1,0 +1,111 @@
+.event-card {
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ── Header ── */
+
+.event-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.event-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: #111827;
+}
+
+/* ── Status badge ── */
+
+.status-badge {
+  flex-shrink: 0;
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  &--live {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  &--upcoming {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  &--completed {
+    background: #f3f4f6;
+    color: #6b7280;
+  }
+}
+
+/* ── Meta & time ── */
+
+.event-meta {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.event-time {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: #9ca3af;
+}
+
+/* ── Live stats ── */
+
+.live-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  color: #374151;
+}
+
+.viewer-count {
+  font-weight: 500;
+}
+
+.stream-health {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  text-transform: capitalize;
+}
+
+.health-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &--excellent {
+    background: #16a34a;
+  }
+
+  &--good {
+    background: #2563eb;
+  }
+
+  &--fair {
+    background: #d97706;
+  }
+
+  &--poor {
+    background: #dc2626;
+  }
+}

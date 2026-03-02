@@ -1,0 +1,24 @@
+<article class="event-card">
+  <div class="event-header">
+    <h2 class="event-title">{{ event().title }}</h2>
+    <span class="status-badge status-badge--{{ event().status }}" aria-label="Status: {{ event().status }}">
+      {{ event().status }}
+    </span>
+  </div>
+
+  <p class="event-meta">{{ event().sport }} · {{ event().league }}</p>
+  <p class="event-time">{{ event().startTime | date: 'MMM d, y h:mm a' }}</p>
+
+  @if (event().status === 'live' && event().liveStats) {
+    <div class="live-stats" aria-label="Live statistics">
+      <span class="viewer-count">{{ event().liveStats!.viewerCount | number }} viewers</span>
+      <span class="stream-health">
+        <span
+          class="health-dot health-dot--{{ event().liveStats!.streamHealth }}"
+          aria-hidden="true"
+        ></span>
+        {{ event().liveStats!.streamHealth }}
+      </span>
+    </div>
+  }
+</article>

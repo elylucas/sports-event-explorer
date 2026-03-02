@@ -68,7 +68,7 @@
     "test": {
       "executor": "@angular/build:unit-test",
       "options": {
-        "watch": true,
+        "watch": false,
         "runnerConfig": "apps/client/vitest.config.ts"
       }
     },
