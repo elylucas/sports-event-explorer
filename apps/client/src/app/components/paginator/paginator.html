@@ -1,0 +1,25 @@
+@if (totalPages() > 1) {
+  <nav class="paginator" aria-label="Pagination">
+    <button
+      class="page-btn"
+      (click)="prev()"
+      [disabled]="page() === 1"
+      aria-label="Previous page"
+    >
+      &lsaquo; Prev
+    </button>
+
+    <span class="page-indicator" aria-live="polite" aria-atomic="true">
+      Page {{ page() }} of {{ totalPages() }}
+    </span>
+
+    <button
+      class="page-btn"
+      (click)="next()"
+      [disabled]="page() === totalPages()"
+      aria-label="Next page"
+    >
+      Next &rsaquo;
+    </button>
+  </nav>
+}
