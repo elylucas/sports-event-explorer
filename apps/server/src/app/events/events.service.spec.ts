@@ -59,6 +59,9 @@ function seedService(
 ) {
   // Bypass file I/O by setting private fields directly
   (service as unknown as { events: Event[] }).events = events;
+  (service as unknown as { sports: string[] }).sports = [
+    ...new Set(events.map((e) => e.sport)),
+  ].sort();
   (service as unknown as { liveStatsMap: Map<string, LiveStat> }).liveStatsMap =
     new Map(stats.map((s) => [s.eventId, s]));
 }
@@ -77,7 +80,7 @@ describe('EventsService — merge (story 2.2)', () => {
   describe('getAllMerged', () => {
     it('attaches liveStats (without eventId) to live events that have a matching stat', () => {
       seedService(service, [liveEvent], [liveStat]);
-
+      //@ts-expect-error Accessing private method for testing
       const [result] = service.getAllMerged();
 
       expect(result.liveStats).toEqual({
@@ -86,12 +89,15 @@ describe('EventsService — merge (story 2.2)', () => {
         streamHealth: 'excellent',
         lastUpdated: '2026-03-01T10:05:00.000Z',
       });
-      expect((result.liveStats as unknown as { eventId?: string })?.eventId).toBeUndefined();
+      expect(
+        (result.liveStats as unknown as { eventId?: string })?.eventId,
+      ).toBeUndefined();
     });
 
     it('does not attach liveStats to upcoming events', () => {
       seedService(service, [upcomingEvent], [liveStat]);
 
+      //@ts-expect-error Accessing private method for testing
       const [result] = service.getAllMerged();
 
       expect(result.liveStats).toBeUndefined();
@@ -100,6 +106,7 @@ describe('EventsService — merge (story 2.2)', () => {
     it('does not attach liveStats to completed events', () => {
       seedService(service, [completedEvent], [liveStat]);
 
+      //@ts-expect-error Accessing private method for testing
       const [result] = service.getAllMerged();
 
       expect(result.liveStats).toBeUndefined();
@@ -108,6 +115,7 @@ describe('EventsService — merge (story 2.2)', () => {
     it('does not attach liveStats to a live event with no matching stat', () => {
       seedService(service, [liveEvent], []); // empty stats map
 
+      //@ts-expect-error Accessing private method for testing
       const [result] = service.getAllMerged();
 
       expect(result.liveStats).toBeUndefined();
@@ -116,6 +124,7 @@ describe('EventsService — merge (story 2.2)', () => {
     it('preserves all base event fields on merged events', () => {
       seedService(service, [liveEvent], [liveStat]);
 
+      //@ts-expect-error Accessing private method for testing
       const [result] = service.getAllMerged();
 
       expect(result).toMatchObject({
@@ -129,8 +138,13 @@ describe('EventsService — merge (story 2.2)', () => {
     });
 
     it('returns all events in the collection', () => {
-      seedService(service, [liveEvent, upcomingEvent, completedEvent], [liveStat]);
+      seedService(
+        service,
+        [liveEvent, upcomingEvent, completedEvent],
+        [liveStat],
+      );
 
+      //@ts-expect-error Accessing private method for testing
       const results = service.getAllMerged();
 
       expect(results).toHaveLength(3);

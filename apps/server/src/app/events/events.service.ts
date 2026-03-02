@@ -9,32 +9,26 @@ import {
   PaginatedEventsResponse,
 } from '@sports-event-explorer/shared-models';
 
-// NOTE: Real upstream HTTP services
-// - Replace fs.readFileSync calls with parallel HttpService requests via Promise.all
-// - Cache live stats with a short TTL (~30s) since they update frequently
-// - Degrade gracefully: if the live stats service is down, return events without liveStats
-
 @Injectable()
 export class EventsService implements OnModuleInit {
   private events: Event[] = [];
   private liveStatsMap = new Map<string, LiveStat>();
+  private sports: string[] = [];
 
   onModuleInit() {
-    // ASSETS_DIR allows E2E/integration tests to point at the source assets
-    // without needing a compiled build. In production the webpack output ensures
-    // assets are co-located with the bundle so the __dirname fallback is correct.
-    const assetsDir = process.env['ASSETS_DIR'] ?? path.join(__dirname, 'assets');
+    const assetsDir =
+      process.env['ASSETS_DIR'] ?? path.join(__dirname, 'assets');
     const eventsPath = path.join(assetsDir, 'events.json');
     const statsPath = path.join(assetsDir, 'live-stats.json');
 
-    this.events = JSON.parse(fs.readFileSync(eventsPath, 'utf-8'));
+    const events: Event[] = JSON.parse(fs.readFileSync(eventsPath, 'utf-8'));
+    events.sort(this.sortEventsByStartTime);
+
+    this.events = events;
+    this.sports = [...new Set(events.map((e) => e.sport))].sort();
 
     const stats: LiveStat[] = JSON.parse(fs.readFileSync(statsPath, 'utf-8'));
     this.liveStatsMap = new Map(stats.map((s) => [s.eventId, s]));
-  }
-
-  getAllMerged(): MergedEvent[] {
-    return this.events.map((e) => this.merge(e));
   }
 
   findAll(query: EventQuery): PaginatedEventsResponse {
@@ -45,19 +39,19 @@ export class EventsService implements OnModuleInit {
 
     if (query.status) {
       filtered = filtered.filter(
-        (e) => e.status.toLowerCase() === query.status!.toLowerCase()
+        (e) => e.status.toLowerCase() === query.status!.toLowerCase(),
       );
     }
 
     if (query.sport) {
       filtered = filtered.filter(
-        (e) => e.sport.toLowerCase() === query.sport!.toLowerCase()
+        (e) => e.sport.toLowerCase() === query.sport!.toLowerCase(),
       );
     }
 
     if (query.title) {
       filtered = filtered.filter((e) =>
-        e.title.toLowerCase().includes(query.title!.toLowerCase())
+        e.title.toLowerCase().includes(query.title!.toLowerCase()),
       );
     }
 
@@ -73,17 +67,25 @@ export class EventsService implements OnModuleInit {
   }
 
   getSports(): string[] {
-    return [...new Set(this.events.map((e) => e.sport))].sort();
+    return this.sports;
+  }
+
+  private sortEventsByStartTime(a: Event, b: Event): number {
+    return new Date(b.startTime).getTime() - new Date(a.startTime).getTime();
+  }
+
+  private getAllMerged(): MergedEvent[] {
+    return this.events.map((e) => this.merge(e));
   }
 
   private merge(event: Event): MergedEvent {
     if (event.status !== 'live') {
-      return { ...event };
+      return event;
     }
 
     const stat = this.liveStatsMap.get(event.id);
     if (!stat) {
-      return { ...event };
+      return event;
     }
 
     const { eventId: _eventId, ...liveStats } = stat;
