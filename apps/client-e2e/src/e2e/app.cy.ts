@@ -1,13 +1,18 @@
-import { getGreeting } from '../support/app.po';
+describe('App shell', () => {
+  beforeEach(() => {
+    cy.intercept('GET', '/api/sports', { body: { sports: [] } });
+    cy.intercept('GET', '/api/events*', {
+      body: { data: [], meta: { total: 0, page: 1, pageSize: 20, totalPages: 0 } },
+    });
+  });
 
-describe('client-e2e', () => {
-  beforeEach(() => cy.visit('/'));
+  it('loads the Events page at root path', () => {
+    cy.visit('/');
+    cy.get('.page-title').should('contain', 'Event Explorer');
+  });
 
-  it('should display welcome message', () => {
-    // Custom command example, see `../support/commands.ts` file
-    cy.login('my-email@something.com', 'myPassword');
-
-    // Function helper example, see `../support/app.po.ts` file
-    getGreeting().contains(/Welcome/);
+  it('redirects unknown paths to the Events page', () => {
+    cy.visit('/unknown-route');
+    cy.get('.page-title').should('contain', 'Event Explorer');
   });
 });

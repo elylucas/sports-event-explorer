@@ -6,7 +6,9 @@
     "dev": "nx run-many --target=serve --projects=client,server",
     "build": "nx run-many --target=build --projects=client,server",
     "test": "nx run-many --target=test",
-    "test:e2e": "nx run server-e2e:e2e"
+    "test:e2e": "nx run server-e2e:e2e",
+    "test:e2e:client": "nx e2e client-e2e",
+    "test:e2e:client:headed": "nx e2e client-e2e --headed"
   },
   "private": true,
   "dependencies": {
